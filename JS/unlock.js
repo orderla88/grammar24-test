@@ -25,6 +25,10 @@ async function unlockMain(url, jwt) {
   const blob = await res.arrayBuffer();
   const bytes = new Uint8Array(blob);
   const keyVersion = bytes[0];
+  console.log(
+  "Blob key version:",
+  keyVersion
+); // Temporarily added log.
   const iv = bytes.slice(1, 13);
   const ciphertext = blob.slice(13);
 
@@ -64,7 +68,7 @@ async function autoUnlock() {
   // Detect current page filename → build .enc path
   const path = window.location.pathname;
   const filename = path.substring(path.lastIndexOf("/") + 1);
-  const encFile = "./Premium-enc/" + filename.replace(".html", ".enc");
+  const encFile = "../Premium-enc/" + filename.replace(".html", ".enc");
 
   await unlockMain(encFile, jwt);
 }
