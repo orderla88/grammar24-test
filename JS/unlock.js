@@ -64,7 +64,7 @@ async function autoUnlock() {
   // Detect current page filename → build .enc path
   const path = window.location.pathname;
   const filename = path.substring(path.lastIndexOf("/") + 1);
-  const encFile = "/Premium-enc/" + filename.replace(".html", ".enc");
+  const encFile = "./Premium-enc/" + filename.replace(".html", ".enc");
 
   await unlockMain(encFile, jwt);
 }

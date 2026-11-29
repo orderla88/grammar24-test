@@ -1,5 +1,5 @@
 // JS/db.js
-
+const API_BASE = "https://grammar24-backend-service-xxxxx-uc.a.run.app";
 const DB_NAME = "grammar24idb";
 const DB_VERSION = 1;
 window.keyRefreshPromise = window.keyRefreshPromise || null;
@@ -103,7 +103,7 @@ export async function refreshKey(jwt) {
 
   window.keyRefreshPromise = (async () => {
     try {
-      const buffer = await fetch("/premium/key", {
+      const buffer = await fetch(`${API_BASE}/premium/key`, {
         headers: {Authorization: `Bearer ${jwt}`}
       }).then(r => {
         if (!r.ok) {
