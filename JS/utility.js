@@ -1,5 +1,5 @@
 // JS/db.js
-const API_BASE = "https://grammar24-backend-service-xxxxx-uc.a.run.app";
+const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
 const DB_NAME = "grammar24idb";
 const DB_VERSION = 1;
 window.keyRefreshPromise = window.keyRefreshPromise || null;
