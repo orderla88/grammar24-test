@@ -1,6 +1,6 @@
 // JS/unlock.js
 // Import IndexDB functions
-import { loadKeyAndVersion, refreshKey, checkToken, getKeyVersion } from "./utility.js";
+import { loadKeyAndVersion, refreshKey, checkToken } from "./utility.js";
 // Global cache object
 window.premiumCache = window.premiumCache || {};
 
@@ -8,17 +8,11 @@ window.premiumCache = window.premiumCache || {};
 async function unlockMain(url, jwt) {
 // If cached, reuse
   const cached = window.premiumCache[url];
-  const currentVersion = await getKeyVersion();
-
-  if (
-    cached &&
-    cached.keyVersion === currentVersion
-  ) {
-    document.querySelector("main").innerHTML = cached.html;
-    console.log(`Loaded cached content for ${url}`);
-    return;
-  }
-  delete window.premiumCache[url];
+  if (cached) {
+  document.querySelector("main").innerHTML = cached.html;
+  console.log(`Loaded cached content for ${url}`);
+  return;
+}
 
   // Otherwise fetch + decrypt as before... 
   const res = await fetch(url);
@@ -48,7 +42,7 @@ async function unlockMain(url, jwt) {
     );
     const dec = new TextDecoder();
     const mainContent = dec.decode(plaintext);
-    window.premiumCache[url] = {keyVersion, html: mainContent};
+    window.premiumCache[url] = {html: mainContent};
     document.querySelector("main").innerHTML = mainContent;
   } catch (err) {
     console.error("Decryption failed:", err);

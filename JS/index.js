@@ -9,7 +9,7 @@ async function backgroundInit() {
     return;
   }
 
-  // Fetch one premium .enc file (e.g., glossary)
+  // Fetch one premium .enc file from CDN
   const res = await fetch("./Premium-enc/sentence_1.enc");
   if (!res.ok) {
     console.warn("Could not check key version");

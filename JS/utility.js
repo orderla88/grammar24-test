@@ -127,11 +127,9 @@ export async function refreshKey(jwt) {
         cryptoKey,
         keyVersion
       );
-
       console.log(
         `Updated to key version ${keyVersion}`
       );
-
       return cryptoKey;
     }
     finally {
