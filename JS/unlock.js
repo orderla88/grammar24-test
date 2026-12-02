@@ -1,28 +1,19 @@
 // JS/unlock.js
 // Import IndexDB functions
 import { loadKeyAndVersion, refreshKey, checkToken } from "./utility.js";
-// Global cache object
-window.premiumCache = window.premiumCache || {};
-
 
 async function unlockMain(url, jwt) {
-// If cached, reuse
-  const cached = window.premiumCache[url];
-  if (cached) {
-  document.querySelector("main").innerHTML = cached.html;
-  console.log(`Loaded cached content for ${url}`);
+  const res = await fetch(url);
+  if (!res.ok) {
+  document.querySelector("main").innerHTML =
+    `<div class="premium-status">
+      <p>Unable to load premium content.</p>
+    </div>`;
   return;
 }
-
-  // Otherwise fetch + decrypt as before... 
-  const res = await fetch(url);
   const blob = await res.arrayBuffer();
   const bytes = new Uint8Array(blob);
   const keyVersion = bytes[0];
-  console.log(
-  "Blob key version:",
-  keyVersion
-); // Temporarily added log.
   const iv = bytes.slice(1, 13);
   const ciphertext = blob.slice(13);
 
@@ -42,12 +33,13 @@ async function unlockMain(url, jwt) {
     );
     const dec = new TextDecoder();
     const mainContent = dec.decode(plaintext);
-    window.premiumCache[url] = {html: mainContent};
     document.querySelector("main").innerHTML = mainContent;
   } catch (err) {
     console.error("Decryption failed:", err);
     document.querySelector("main").innerHTML =
-      "<p>Check internet connection.</p>";
+      `<div class="premium-status">
+        <p>Unable to load premium content.</p>
+      </div>`;
   }
 }
 
@@ -65,6 +57,7 @@ async function autoUnlock() {
   const encFile = "../Premium-enc/" + filename.replace(".html", ".enc");
 
   await unlockMain(encFile, jwt);
+
 }
 
 document.addEventListener("DOMContentLoaded", autoUnlock);

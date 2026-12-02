@@ -84,7 +84,6 @@ export function checkToken() {
   if (!jwt) return null;
   try {
     const payload = decodeJwtPayload(jwt);
-    if (!payload.premium) return null;
     if (Date.now() / 1000 > payload.exp) return null;
     return jwt;
   }
