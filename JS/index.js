@@ -32,3 +32,5 @@ async function backgroundInit() {
 }
 
 document.addEventListener("DOMContentLoaded", backgroundInit);
+
+

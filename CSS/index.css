@@ -77,9 +77,9 @@ main {
 footer {
     display: flex;
     gap: 1.5rem;
-    flex-flow: column nowrap;
+    flex-flow: row nowrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-evenly;
     padding: 1.5rem 0;
     border-radius: 0.5rem;
     background-color: #f5f5f5; 
@@ -101,28 +101,29 @@ nav{width: 100%;
     align-items: center;
     justify-content: space-around;
 }
-div {
-    text-align: center;
+div:hover {color: #720000;
+    
 }
 label {display: block;
     font-size: 1.3rem;
     margin-bottom: 0.6rem;
 }
-button:not(#container) {
+button {
     width: max-content;
     height: max-content;
     border: none;
     cursor: pointer;
-    background-color: #f5f5f5; 
-    transition: transform 0.1s;
+    background-color: #f5f5f5;  
  }
- button:active {
-     transform: scale(0.9);
- }
+ 
 img {
-    max-width: 4rem;
-    max-height: 4rem;
+    max-width: 3rem;
+    max-height: 3rem;
+    transition: transform 0.1s;   
 }
+img:active {transform: scale(0.9);}
+image:hover {color: #720000;}
+
 p {text-align: center;}
 
 sup {
@@ -213,6 +214,7 @@ a:hover {color: #720000;}
 a:active {text-decoration: underline;
         text-decoration-style: dotted;
 }
+
 section {
     display: flex; 
     flex-flow: column nowrap;

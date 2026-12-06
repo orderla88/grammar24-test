@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+
+<head>
+    <meta charset="utf-8"> 
+    <meta   name="viewport" 
+            content="width=device-width initial-scale=1"> 
+    <link rel="stylesheet" href="../CSS/styles.css"> 
+    <link rel="manifest" href="../assets/manifest.json">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
+<title>Account</title>
+
+<script>
+
+const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
+async function handleCredentialResponse(response) {
+  const jwt = response.credential;
+  try {
+    const res = await fetch(`${API_BASE}/auth/google`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ credential: jwt })
+});
+    const data = await res.json();
+    if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
+    console.log("Login result:", data);
+  } catch (err) {
+    console.error("Login failed:", err);
+  }
+}
+
+// Initialize Google Identity Services without triggering the automatic One Tap prompt
+window.onload = function () {
+  google.accounts.id.initialize({
+    client_id: "522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com",
+    callback: handleCredentialResponse
+  });
+};
+</script>
+
+</head>
+
+
+<body>
+
+<header> 
+    <h1>Account - locked</h1>
+</header>
+
+<main>
+
+<hr>   
+<section>
+
+<h2>Comparison</h2>
+<table class="first_bold not_first">
+    
+    <tr>
+        <td>Account</td>
+        <td>locked</td>
+        <td>unlocked</td>
+    </tr>
+    <tr>
+        <td>Chapters</td>
+        <td>19 / 24</td>
+        <td>24 / 24</td>
+    </tr>
+    <tr>
+        <td>Glossary</td>
+        <td>abridged</td>
+         <td>full</td>
+    </tr>
+    <tr>
+        <td>Price</td>
+        <td>free</td>
+        <td>$5</td>
+    </tr>
+</table>
+<p>One-time purchase gives lifetime access to full course, which includes:</p>
+<ul>
+    <li>Sentence (1)</li>
+    <li>Sentence (2)</li>
+    <li>Syntax (1)</li>
+    <li>Syntax (2)</li>
+    <li>Reported Speech</li>
+    <li>Glossary entries</li>
+</ul>
+</section>
+
+<hr>
+<section>
+    <h2>Purchase </h2>
+</section>
+
+
+<p>Sign in before proceeding with your payment.</p>
+
+<ol>
+    <li id="unlock">
+    <div class="g_id_signin"
+        data-type="standard"
+        data-shape="rectangular"
+        data-theme="filled_blue"
+        data-text="signin_with"
+        data-size="large"
+        data-logo_alignment="left">
+    </div>      
+    </li>
+    <li>
+        <button id="premium_button">
+  Unlock  - $5.99 / <s>24.99</s> 
+</button>
+    </li>
+</ol>
+
+<hr>
+<section>
+    <h2>Legal</h2>
+<ul>
+    <li><a href="">User Agreement</a></li>
+    <li><a href="">Privacy policy</a></li>   
+</ul>
+</section>
+
+<nav>
+    
+    
+
+</nav>
+
+
+
+<hr>
+</main>
+
+<footer>
+    <nav>    
+        <a href="../index.html">&#8962;</a>
+    </nav>  
+</footer>
+
+</body>
+
+
+
+<!--
+
+<span class="darkred"></span>
+
+<ul class="hyphenated">
+    <li></li>
+    <li></li>
+</ul>
+
+<em></em>
+<b></b>
+<strong></strong>
+<dfn></dfn> 
+ 
+<table>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+
+- tables with TTS audio;
+
+
+-->
+</html>
