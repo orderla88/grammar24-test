@@ -15,32 +15,15 @@
     <title>Index</title>
 
 <script>
-//         if ('serviceWorker' in navigator) {
-//         navigator.serviceWorker.register('/sw.js')
-//         .then (serviceWorker => {
-//             console.log("Service Worker is registered:", serviceWorker);
-//         })
-//         .catch (error=> {console.error("Error in Service Worker registration:", error);
-//     });
-// }
-
-const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
-async function handleCredentialResponse(response) {
-  const jwt = response.credential;
-  try {
-    const res = await fetch(`${API_BASE}/auth/google`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ credential: jwt })
-});
-    const data = await res.json();
-    if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
-    console.log("Login result:", data);
-  } catch (err) {
-    console.error("Login failed:", err);
-  }
+        if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+        .then (serviceWorker => {
+            console.log("Service Worker is registered:", serviceWorker);
+        })
+        .catch (error=> {console.error("Error in Service Worker registration:", error);
+    });
 }
+
 </script>
 
 </head>

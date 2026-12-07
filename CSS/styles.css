@@ -103,7 +103,7 @@ img {
     display: block;
     max-width: 100%;
     height: auto;
-    margin: 1.2rem auto 0.5rem auto;
+    /* margin: 1.2rem auto 0.5rem auto; */
 
 }
 figcaption {
@@ -118,6 +118,10 @@ img.unlock {
 
 button {
     font-size: 1rem;
+    width: max-content;
+    padding: 0;
+    /* border: none; */
+    /* background-color: #FFF; */
 }
 /* Class and ID */
 

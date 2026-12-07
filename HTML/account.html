@@ -5,7 +5,7 @@
     <meta charset="utf-8"> 
     <meta   name="viewport" 
             content="width=device-width initial-scale=1"> 
-    <link rel="stylesheet" href="../CSS/styles.css"> 
+    <link rel="stylesheet" href="../CSS/extra.css"> 
     <link rel="manifest" href="../assets/manifest.json">
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
@@ -39,6 +39,19 @@ window.onload = function () {
     client_id: "522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com",
     callback: handleCredentialResponse
   });
+
+  // Explicitly render the Sign In button inside your target container
+  google.accounts.id.renderButton(
+    document.getElementById("g_id_signin"),
+    {
+      type: "standard",
+      shape: "pill",
+      theme: "filled_blue",
+      text: "signin_with",
+      size: "large",
+      logo_alignment: "left"
+    }
+  );
 };
 </script>
 
@@ -48,19 +61,36 @@ window.onload = function () {
 <body>
 
 <header> 
-    <h1>Account - locked</h1>
+    <h1></h1>
+    <header >
+    <table id="contents">
+        <caption><h1>Account&ensp;&Rarr;&ensp;<span id="status">locked</span></h1></caption>
+        <tr>
+            <td>&#9632;</td> 
+            <td><a href="#s1">Comparison</a></td>
+        </tr>
+        <tr>
+            <td>&#9632;</td>
+            <td><a href="#s2">Purchase</a></td>
+        </tr>
+        <tr>
+            <td>&#9632;</td>
+            <td><a href="#s3">Important</a></td>
+        </tr>
+             
+    </table>
+</header>
 </header>
 
 <main>
 
-<hr>   
+<hr id="s1">   
 <section>
 
-<h2>Comparison</h2>
+<a href="#top"><h2>Comparison</h2></a>
 <table class="first_bold not_first">
-    
     <tr>
-        <td>Account</td>
+        <th>Account</th>
         <td>locked</td>
         <td>unlocked</td>
     </tr>
@@ -77,10 +107,11 @@ window.onload = function () {
     <tr>
         <td>Price</td>
         <td>free</td>
-        <td>$5</td>
+        <td>$5.99</td>
     </tr>
 </table>
-<p>One-time purchase gives lifetime access to full course, which includes:</p>
+
+<p>Unlock gives you a lifetime access to full course, which includes:</p>
 <ul>
     <li>Sentence (1)</li>
     <li>Sentence (2)</li>
@@ -91,38 +122,39 @@ window.onload = function () {
 </ul>
 </section>
 
-<hr>
+<hr id="s2">
 <section>
-    <h2>Purchase </h2>
+    <a href="#top"> <h2>Purchase </h2></a>
+    <p>
+        Sign in with your <b>Google account</b>, before proceeding with one-time payment.
+        Thus, your unlocked <b>Grammar<span class="red">24</span></b> account will be available on multiple devices.
+    </p>
+<table id="purchase">
+    <tr>
+        <td>1</td>
+        <td>
+            <button id="gsi_btn"  onclick="triggerGoogleSignIn()">
+                <img src="../Assets/gsi/Android + Web/SVG/Neutral/Theme=Neutral, Show text=Yes, Shape=Square, Platform=Android+Web.svg" alt="Google logo" class="g-icon" id="gsi_icon">
+            </button>
+        </td>
+        <td><span class="check">&#10004;</span></td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td><button id="premium_btn">Unlock  - $5.99 / <s class="red">$24.99</s></button></td>
+        <td><span class="check">&#10004;</span></td>
+    </tr>
+</table>
+
 </section>
 
-
-<p>Sign in before proceeding with your payment.</p>
-
-<ol>
-    <li id="unlock">
-    <div class="g_id_signin"
-        data-type="standard"
-        data-shape="rectangular"
-        data-theme="filled_blue"
-        data-text="signin_with"
-        data-size="large"
-        data-logo_alignment="left">
-    </div>      
-    </li>
-    <li>
-        <button id="premium_button">
-  Unlock  - $5.99 / <s>24.99</s> 
-</button>
-    </li>
-</ol>
-
-<hr>
+<hr id="s3">
 <section>
-    <h2>Legal</h2>
+    <a href="#top"><h2>Important</h2></a>
 <ul>
-    <li><a href="">User Agreement</a></li>
-    <li><a href="">Privacy policy</a></li>   
+    <li><a href="privacy_policy.html">Privacy policy</a>;</li>
+    <li><a href="user_agreement.html">User Agreement</a>;</li>     
+    <li><a href="acknowledgements.html">Acknowledgements</a>;</li> 
 </ul>
 </section>
 
