@@ -16,6 +16,7 @@
 <script>
 
 const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
+
 async function handleCredentialResponse(response) {
   const jwt = response.credential;
   try {
@@ -39,20 +40,21 @@ window.onload = function () {
     client_id: "522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com",
     callback: handleCredentialResponse
   });
-
-  // Explicitly render the Sign In button inside your target container
-  google.accounts.id.renderButton(
-    document.getElementById("g_id_signin"),
-    {
-      type: "standard",
-      shape: "pill",
-      theme: "filled_blue",
-      text: "signin_with",
-      size: "large",
-      logo_alignment: "left"
-    }
-  );
 };
+
+function onGoogleSignInClick() {
+  if (!window.google || !google.accounts || !google.accounts.id) {
+    console.error("Google Identity Services script has not loaded yet.");
+    return;
+  }
+  google.accounts.id.prompt((notification) => {
+    if (notification.isNotDisplayed()) {
+      console.warn("One Tap not displayed:", notification.getNotDisplayedReason());
+    } else if (notification.isSkippedMoment()) {
+      console.warn("One Tap skipped:", notification.getSkippedReason());
+    }
+  });
+}
 </script>
 
 </head>
@@ -60,9 +62,7 @@ window.onload = function () {
 
 <body>
 
-<header> 
-    <h1></h1>
-    <header >
+<header >
     <table id="contents">
         <caption><h1>Account&ensp;&Rarr;&ensp;<span id="status">locked</span></h1></caption>
         <tr>
@@ -80,7 +80,7 @@ window.onload = function () {
              
     </table>
 </header>
-</header>
+
 
 <main>
 
@@ -133,16 +133,29 @@ window.onload = function () {
     <tr>
         <td>1</td>
         <td>
-            <button id="gsi_btn"  onclick="triggerGoogleSignIn()">
-                <img src="../Assets/gsi/Android + Web/SVG/Neutral/Theme=Neutral, Show text=Yes, Shape=Square, Platform=Android+Web.svg" alt="Google logo" class="g-icon" id="gsi_icon">
+            <button type="button" id="gsi_btn" class="gsi-material-button" onclick="onGoogleSignInClick()">
+                <div class="gsi-material-button-state"></div>
+                <div class="gsi-material-button-content-wrapper">
+                    <div class="gsi-material-button-icon">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" style="display: block;">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                        <path fill="none" d="M0 0h48v48H0z"></path>
+                    </svg>
+                    </div>
+                    <span class="gsi-material-button-contents">Sign in with Google</span>
+                    <span style="display: none;">Sign in with Google</span>
+                </div>
             </button>
         </td>
-        <td><span class="check">&#10004;</span></td>
+        <td><span class="check red">&#10004;</span></td>
     </tr>
     <tr>
         <td>2</td>
-        <td><button id="premium_btn">Unlock  - $5.99 / <s class="red">$24.99</s></button></td>
-        <td><span class="check">&#10004;</span></td>
+        <td><button type="button" id="unlock">Unlock  - $5.99 / <s class="red">$24.99</s></button></td>
+        <td><span class="check red">&#10004;</span></td>
     </tr>
 </table>
 
