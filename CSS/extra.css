@@ -112,10 +112,14 @@ sub {bottom: -0.25rem;}
 .blue {color: #013;
         font-weight: normal;}
 .centered {text-align: center;}
+.right {text-align: right;}
 .frc {font-size: larger;}
 .smaller {font-size: smaller;}
 
-
+.ps {
+    text-align: right;
+    margin: 1.5rem;
+}
 
 
 /* LISTS */
@@ -153,15 +157,15 @@ h1, h2  {
 h1 {font-size: 2.2rem;
     margin: 1rem auto;
 }
-h2 {font-size: 1.5rem;
+h2 {font-size: 1.6rem;
     margin: 0.5rem auto;
 }
 h3 {color: #013;
     font-size: 1.4rem;
     margin-top: 1rem;
-    margin-left: 1rem;
+    margin-left: 0.5rem;
     font-weight: bold;
-    text-align: center;
+    /* text-align: center; */
    } 
 h4 {color: #013;
     font-size: 1.1rem;
@@ -346,7 +350,11 @@ button#unlock {
     box-sizing: content-box;
     text-align: center;
 }
-button#unlock:active {background-color: #e2e1e1;}
+button#unlock:active{
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+button#unlock:hover{background-color: #e2e1e1;}
 button#unlock:disabled {
     cursor: default;
     background-color: #ffffff61;
@@ -417,6 +425,12 @@ button#unlock:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-contents:hover{text-decoration: none;}
+.gsi-material-button .gsi-material-button-contents:active{
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
 }
 
 .gsi-material-button .gsi-material-button-state {
