@@ -6,7 +6,7 @@
     <meta   name="viewport" 
             content="width=device-width initial-scale=1"> 
     <link rel="stylesheet" href="../CSS/extra.css"> 
-<script src="https://accounts.google.com/gsi/client"></script>
+<script src="https://accounts.google.com/gsi/client?hl=en" async></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
@@ -15,7 +15,6 @@
 <script>
 
 const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
-
 async function handleCredentialResponse(response) {
   const jwt = response.credential;
   try {
@@ -33,27 +32,6 @@ async function handleCredentialResponse(response) {
   }
 }
 
-// Initialize Google Identity Services without triggering the automatic One Tap prompt
-window.onload = function () {
-  google.accounts.id.initialize({
-    client_id: "522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com",
-    callback: handleCredentialResponse
-  });
-};
-
-function onGoogleSignInClick() {
-  if (!window.google || !google.accounts || !google.accounts.id) {
-    console.error("Google Identity Services script has not loaded yet.");
-    return;
-  }
-  google.accounts.id.prompt((notification) => {
-    if (notification.isNotDisplayed()) {
-      console.warn("One Tap not displayed:", notification.getNotDisplayedReason());
-    } else if (notification.isSkippedMoment()) {
-      console.warn("One Tap skipped:", notification.getSkippedReason());
-    }
-  });
-}
 </script>
 
 </head>
@@ -126,37 +104,42 @@ function onGoogleSignInClick() {
     <a href="#top"> <h2>Purchase </h2></a>
     <p>
         Sign in with your <b>Google account</b>, before proceeding with one-time payment.
-        Thus, your unlocked <b>Grammar<span class="red">24</span></b> account will be available on multiple devices.
+        Thus, your unlocked <b>Grammar<b class="red">24</b></b> account will be available on multiple devices.
     </p>
-<table id="purchase">
-    <tr>
-        <td>1</td>
-        <td>
-            <button type="button" id="gsi_btn" class="gsi-material-button" onclick="onGoogleSignInClick()">
-                <div class="gsi-material-button-state"></div>
-                <div class="gsi-material-button-content-wrapper">
-                    <div class="gsi-material-button-icon">
-                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" style="display: block;">
-                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
-                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
-                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
-                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
-                        <path fill="none" d="M0 0h48v48H0z"></path>
-                    </svg>
-                    </div>
-                    <span class="gsi-material-button-contents">Sign in with Google</span>
-                    <span style="display: none;">Sign in with Google</span>
+
+    <table id="purchase">
+        <tr>
+            <td>1</td>
+            <td>
+                <div id="g_id_onload"
+                    data-client_id="522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com"
+                    style="display: none;"
+                    data-context="signin"
+                    data-ux_mode="popup"
+                    data-callback="handleCredentialResponse"
+                    data-auto_select="false"
+                    data-auto_prompt="false"
+                    data-itp_support="true">
                 </div>
-            </button>
-        </td>
-        <td><span class="check red">&#10004;</span></td>
-    </tr>
-    <tr>
-        <td>2</td>
-        <td><button type="button" id="unlock">Unlock  - $5.99 / <s class="red">$24.99</s></button></td>
-        <td><span class="check red">&#10004;</span></td>
-    </tr>
-</table>
+    
+                <div class="g_id_signin"
+                    data-type="standard"
+                    data-shape="rectangular"
+                    data-theme="filled_blue"
+                    data-text="signin_with"
+                    data-size="large"
+                    data-logo_alignment="left">
+                </div>
+            </td>
+            <td><span class="check red">&#10004;</span></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><button type="button" id="unlock">Unlock  - $5.99 / <s class="red">$24.99</s></button></td>
+            <td><span class="check red">&#10004;</span></td>
+        </tr>
+    </table>
+
 
 </section>
 
@@ -231,6 +214,23 @@ function onGoogleSignInClick() {
 
 - tables with TTS audio;
 
+
+<button type="button" id="gsi_btn" class="gsi-material-button" onclick="onGoogleSignInClick()">
+                <div class="gsi-material-button-state"></div>
+                <div class="gsi-material-button-content-wrapper">
+                    <div class="gsi-material-button-icon">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" style="display: block;">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                        <path fill="none" d="M0 0h48v48H0z"></path>
+                    </svg>
+                    </div>
+                    <span class="gsi-material-button-contents">Sign in with Google</span>
+                    <span style="display: none;">Sign in with Google</span>
+                </div>
+            </button>
 
 -->
 </html>
