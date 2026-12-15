@@ -57,17 +57,9 @@ body {
     overflow-x: scroll;
 } 
 p {margin: 0.5rem 0;}  
-li p {
-    margin-top: 0.3rem;
-    margin-left: 0.3rem;
-} 
-h3 + p {margin-top: 0.3rem;}
-aside p {
-    margin: 0;
-    margin-top: 0.3rem;
-    line-height: 1.6;
-}   
-dfn {display: block;}
+
+ 
+
 hr {margin: 2rem;
     color: #013;
 }
@@ -79,32 +71,56 @@ i {font-style: italic;}
 strong {font-weight: bold;
         font-style: italic;
 }
-aside {
+
+
+/* BUTTONS */
+
+/* Unlock button */
+
+button {
     font-size: 0.9rem;
-    margin: 1rem auto;
-    padding: 0.8rem;
-    border-radius: 1rem;
-    line-height: 1.3rem;
-    width: fit-content;
-    border: dotted #013;
+    padding: 0.3rem;
+    color: #013;
+    background-color: #F2F2F2;
+    border-radius: 4px;
+    box-sizing: content-box;
     text-align: center;
-    background-color: #f5f5f5eb;
-    }
-sup {
-    font-size: 65%;
-    font-weight: normal;
-    line-height: 0;
-    position: relative;
-    vertical-align: baseline;
-    top: -0.5rem;
-    color: #720000;
+    cursor: pointer;
 }
-aside sup {
-    font-size: 72%;}
-sub {bottom: -0.25rem;}
+#signInBtn {margin-top: 0.6rem;}
+#signOutBtn {
+    display: block;
+    margin: 1rem auto;
+}
+#unlockBtn {
+    font-size: 1rem;
+    padding: 0.5rem;
+    margin: 0.8rem;
+}
+#unlockBtn:active{
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+}
+#unlockBtn:hover{background-color: #e2e1e1;}
+#unlockBtn:disabled {
+    cursor: default;
+    background-color: #ffffff61;
+    opacity: 38%;
+    /* border-color: #013; */
+}
+.g_id_signin {margin: 0.5rem auto;}
 
+input {
+    margin: 0.5rem;
+    font-size: 0.95rem;
+    padding: 0.2rem;
+    color: #013;
+    border-radius: 4px;
+    box-sizing: content-box;
+    cursor: pointer;
+}
 
-
+img {height: 9rem;}
 
 /* Class and ID */
 .dark {font-weight: bold;}
@@ -118,12 +134,15 @@ sub {bottom: -0.25rem;}
 .right {text-align: right;}
 .frc {font-size: larger;}
 .smaller {font-size: smaller;}
-
 .ps {
     text-align: right;
     margin: 1.5rem;
 }
-
+.flexRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
 
 /* LISTS */
         
@@ -270,7 +289,11 @@ table tr td {
     vertical-align: middle;
     text-align: center;
 }
-.check {color: #d2d1d1;}
+#purchase td:nth-child(2) {
+    
+}
+
+.grey {color: #d2d1d1;}
 
 
 /* NAVIGATION */
@@ -314,11 +337,8 @@ td[onclick]:hover {
     text-decoration-style: dotted;
     color: #013;
     }
-span:hover {
-    text-decoration:underline;
-    text-decoration-style: dotted;
-    color: #013;
-    }
+span.blue:hover {color: #013;}
+span.red:hover {color: #720000;}
 
 /* Footer links */
 
@@ -342,35 +362,7 @@ nav a:active {
     text-decoration: underline;
 }
 
-/* BUTTONS */
 
-/* Unlock button */
-#gsi {
-    border: #013 thick;
-    background-color: #F2F2F2;
-}
-
-button#unlock {
-    font-size: 0.95rem;
-    padding: 0.5rem;
-    color: #013;
-    background-color: #F2F2F2;
-    border-radius: 4px;
-    box-sizing: content-box;
-    text-align: center;
-    cursor: pointer;
-}
-button#unlock:active{
-    text-decoration-line: underline;
-    text-decoration-style: dotted;
-}
-button#unlock:hover{background-color: #e2e1e1;}
-button#unlock:disabled {
-    cursor: default;
-    background-color: #ffffff61;
-    opacity: 38%;
-    /* border-color: #013; */
-}
 
 
 

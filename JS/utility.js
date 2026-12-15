@@ -69,8 +69,22 @@ export async function getKeyVersion() {
   });
 }
 
-// Get and check local JWT
+// Remove key and version from IDB
+export async function clearKeyAndVersion() {
+  const db = await initDB();
+  const tx = db.transaction(["keys", "meta"], "readwrite");
 
+  tx.objectStore("keys").delete("current");
+  tx.objectStore("meta").delete("keyVersion");
+  tx.objectStore("meta").delete("timestamp");
+
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = reject;
+  });
+}
+
+// Get and check local JWT
 function decodeJwtPayload(jwt) {
   const base64Url = jwt.split(".")[1];
   const base64 = base64Url
