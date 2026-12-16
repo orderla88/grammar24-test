@@ -5,7 +5,8 @@
 
     <meta charset="utf-8"> 
     <meta  name="viewport" content="width=device-width initial-scale=1"> 
-    <link rel="stylesheet" href="../CSS/extra.css"> 
+    <title>Account</title>
+    <link rel="stylesheet" href="../CSS/account.css"> 
     <link rel="manifest" href="../manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="../Assets/Icons/android-chrome-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="../Assets/Icons/android-chrome-512x512.png">
@@ -13,8 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../Assets/Icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../Assets/Icons/favicon-16x16.png">
     <link rel="shortcut icon" href="../Assets/Icons/favicon.ico">
-    <title>Account</title>
-
+    <script src="https://accounts.google.com/gsi/client?hl=en" async></script> 
     <script>
 
     const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
@@ -116,11 +116,11 @@
 <section>
     <a href="#top"> <h2>Purchase </h2></a>
     <p>
-        Before proceeding with one-time payment, sign in with one of the given methods.
+        Before proceeding with your purchase, sign in with one of the given methods.
         Your unlocked <b>Grammar<b class="red">24</b></b> account will be available on multiple devices.
     </p>
 
-    <table id="purchase">
+    <table class="purchase">
         <caption>Sign in</caption>
         <tr>
             <td>
@@ -132,7 +132,6 @@
                     <button id="signInBtn" type="submit">Sign in</button>
                 </form>
             </td>
-            <td rowspan="2"><span id="signInBallot" class="red ">✘</span>&ensp; / &ensp;<span id="signInCheckmark" class="red grey">✔</span></td>
         </tr>
         <tr>    
             <td>
@@ -157,16 +156,21 @@
                 </div>
             </td>
         </tr>
+        <tr>
+                        <td rowspan="2"><span id="signInBallot" class="red ">✘</span>&ensp; / &ensp;<span id="signInCheckmark" class="red grey">✔</span></td>
+
+        </tr>
         
     </table>
 
-    <table>
-        <caption>Payment</caption>
+    <table class="purchase">
+        <caption>One-Time Payment</caption>
          <tr>
             <td><button type="button" id="unlockBtn">Unlock for <s class="red">$24.99</s> / $5.99</button></td>
-            <td><span id="unlockBallot" class="red">✘</span>&ensp; / &ensp;<span id="unlockCheckmark" class="red grey">✔</span></td>
         </tr>
-            
+        <tr>
+            <td><span id="unlockBallot" class="red">✘</span>&ensp; / &ensp;<span id="unlockCheckmark" class="red grey">✔</span></td>
+        </tr>     
 
     </table>
 

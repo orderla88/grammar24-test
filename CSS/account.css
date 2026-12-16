@@ -125,11 +125,11 @@ img {height: 9rem;}
 /* Class and ID */
 .dark {font-weight: bold;}
 .red {color: #720000;}
+.grey {color: #d2d1d1;}
+.blue {color: #013;}
 .norm {font-style: normal;}
 .undlnd {text-decoration: underline}
 .ital {font-style: italic;}
-.blue {color: #013;
-        font-weight: normal;}
 .centered {text-align: center;}
 .right {text-align: right;}
 .frc {font-size: larger;}
@@ -283,17 +283,15 @@ table tr td {
 .first_bold tr td:nth-child(1) {font-weight: bold;}
 
 
-#purchase tr:nth-child(even) {background: #fff}
-#purchase td {
+.purchase tr:nth-child(even) {background: #fff}
+.purchase td {
     padding: 1rem;
     vertical-align: middle;
     text-align: center;
 }
-#purchase td:nth-child(2) {
-    
-}
 
-.grey {color: #d2d1d1;}
+
+
 
 
 /* NAVIGATION */
