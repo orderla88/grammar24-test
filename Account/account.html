@@ -14,6 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../Assets/Icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../Assets/Icons/favicon-16x16.png">
     <link rel="shortcut icon" href="../Assets/Icons/favicon.ico">
+    <script type="module" src="../JS/account.js"></script>
     <script src="https://accounts.google.com/gsi/client?hl=en" async></script> 
     <script>
 
@@ -29,6 +30,7 @@
     });
         const data = await res.json();
         if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
+        window.updateAuthUI?.();
         console.log("Login result:", data);
     } catch (err) {
         console.error("Login failed:", err);
@@ -61,7 +63,6 @@
     </table>
 </header>
 
-
 <main>
 
 <hr id="s1">   
@@ -91,12 +92,12 @@
     </tr>
     <tr>
         <td>Status</td>
-        <td><span id="unlockBallot" class="red ">✘</span></td>
-        <td><span id="unlockCheckmark" class="red grey">✔</span></td>
+        <td><span class="unlockBallot">✘</span></td>
+        <td><span class="unlockCheckmark grey">✔</span></td>
     </tr>
 </table>
 
-<p>Unlock gives you a lifetime access to full course, which includes:</p>
+<p>Unlock gives you a lifetime access to full course, which includes advanced chapters:</p>
 
 <div class="flexRow">
     <ul>
@@ -105,8 +106,9 @@
         <li>Syntax (1)</li>
         <li>Syntax (2)</li>
         <li>Reported Speech</li>
-        <li>Glossary entries</li>
+        <li><p>and related Glossary entries</p></li>
     </ul>
+    
     <img src="../Assets/locked-4.png" alt="">
 </div>
 
@@ -125,16 +127,14 @@
         <tr>
             <td>
                 <form action="">
-                    
-                        <input id="email" type="email" placeholder="email"><br>
-                        <input id="password" type="password" placeholder="password"><br>
-                    
+                    <input id="email" type="email" placeholder="email"><br>
+                    <input id="password" type="password" placeholder="password"><br>
                     <button id="signInBtn" type="submit">Sign in</button>
                 </form>
             </td>
         </tr>
         <tr>    
-            <td>
+            <td class="centered">
                 <div id="g_id_onload"
                     data-client_id="522809989543-tq219q3f03i03pg3qdci6n5khgtksif6.apps.googleusercontent.com"
                     style="display: none;"
@@ -157,8 +157,7 @@
             </td>
         </tr>
         <tr>
-                        <td rowspan="2"><span id="signInBallot" class="red ">✘</span>&ensp; / &ensp;<span id="signInCheckmark" class="red grey">✔</span></td>
-
+            <td rowspan="2"><span class="signInBallot">✘</span>&ensp; / &ensp;<span class="signInCheckmark grey">✔</span></td>
         </tr>
         
     </table>
@@ -166,10 +165,10 @@
     <table class="purchase">
         <caption>One-Time Payment</caption>
          <tr>
-            <td><button type="button" id="unlockBtn">Unlock for <s class="red">$24.99</s> / $5.99</button></td>
+            <td><button type="button" id="unlockBtn">Unlock for <s class="red">$24.99</s> &Rarr; <span class="red">$5.99</span></button></td>
         </tr>
         <tr>
-            <td><span id="unlockBallot" class="red">✘</span>&ensp; / &ensp;<span id="unlockCheckmark" class="red grey">✔</span></td>
+            <td><span class="unlockBallot">✘</span>&ensp; / &ensp;<span class="unlockCheckmark grey">✔</span></td>
         </tr>     
 
     </table>

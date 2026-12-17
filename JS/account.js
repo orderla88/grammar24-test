@@ -1,26 +1,51 @@
-import { clearKeyAndVersion } from "./utility.js";
+import { clearKeyAndVersion, loadKeyAndVersion} from "./utility.js";
 
-function updateAuthUI() {
+function setStatusPair(ballots, checkmarks, isActive) {
+  // When active (signed in or key present): checkmark is colored, ballot is grey.
+  // When inactive: ballot is colored, checkmark is grey.
+  ballots.forEach((el) => {
+    el.classList.toggle("grey", isActive);
+  });
+  checkmarks.forEach((el) => {
+    el.classList.toggle("grey", !isActive);
+  });
+}
+
+async function updateAuthUI() {
+  
   const token = localStorage.getItem("jwt");
   const hasToken = typeof token === "string" && token.trim().length > 0;
 
-  const signOutBtn = document.getElementById("sign_out_btn");
-  const statusEl = document.getElementById("auth_status");
-
+  const signOutBtn = document.getElementById("signOutBtn");
   if (signOutBtn) {
-    signOutBtn.style.display = hasToken ? "inline-block" : "none";
+    signOutBtn.style.display = hasToken ? "block" : "none";
   }
-  if (statusEl) {
-    statusEl.textContent = hasToken ? "Signed in (token stored)" : "Not signed in";
+  const signInBallot = document.querySelector(".signInBallot");
+  const signInCheckmark = document.querySelector(".signInCheckmark");
+setStatusPair(
+    signInBallot ? [signInBallot] : [],
+    signInCheckmark ? [signInCheckmark] : [],
+    hasToken
+  );
+
+// 2. Unlock status indicators based on CryptoKey presence in IndexedDB
+  const unlockBallots = document.querySelectorAll(".unlockBallot");
+  const unlockCheckmarks = document.querySelectorAll(".unlockCheckmark");
+  let hasKey = false;
+
+  try {
+    const { cryptoKey } = await loadKeyAndVersion();
+    hasKey = Boolean(cryptoKey);
+  } catch (err) {
+    console.warn("Could not check IndexedDB key:", err);
   }
+
+  setStatusPair(unlockBallots, unlockCheckmarks, hasKey);
 }
+
 
 export async function handleSignOut() {
   localStorage.removeItem("jwt");
-
-  if (window.premiumCache) {
-    window.premiumCache = null;
-  }
 
   await clearKeyAndVersion();
 
@@ -28,12 +53,14 @@ export async function handleSignOut() {
     google.accounts.id.disableAutoSelect();
   }
 
-  updateAuthUI();
+  await updateAuthUI();
 }
+
+window.updateAuthUI = updateAuthUI;
 
 document.addEventListener("DOMContentLoaded", () => {
   updateAuthUI();
-  const signOutBtn = document.getElementById("sign_out_btn");
+  const signOutBtn = document.getElementById("signOutBtn");
   if (signOutBtn) {
     signOutBtn.addEventListener("click", handleSignOut);
   }

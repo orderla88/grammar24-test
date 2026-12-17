@@ -120,9 +120,13 @@ input {
     cursor: pointer;
 }
 
+.unlockBallot, .unlockCheckmark, .signInBallot, .signInCheckmark {
+    color: #720000;
+} 
+
 img {height: 9rem;}
 
-/* Class and ID */
+/* Common Classes and IDs */
 .dark {font-weight: bold;}
 .red {color: #720000;}
 .grey {color: #d2d1d1;}

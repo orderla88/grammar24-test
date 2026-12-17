@@ -6,23 +6,67 @@
     <meta   name="viewport" 
             content="width=device-width initial-scale=1.0"> 
     <link rel="stylesheet" href="CSS/index.css"> 
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
+   <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="../Assets/Icons/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../Assets/Icons/android-chrome-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../Assets/Icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../Assets/Icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../Assets/Icons/favicon-16x16.png">
+    <link rel="shortcut icon" href="../Assets/Icons/favicon.ico">
     <script type="module" src="JS/index.js"></script>
     <title>Index</title>
 
 <script>
-        if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js')
-        .then (serviceWorker => {
-            console.log("Service Worker is registered:", serviceWorker);
-        })
-        .catch (error=> {console.error("Error in Service Worker registration:", error);
-    });
-}
+  document.addEventListener("DOMContentLoaded", () => {
+    // Open dialog on button click
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button.open");
+      if (!btn) return;
 
+      const container = btn.closest("div");
+      const dialog = container?.querySelector("dialog");
+      if (dialog) {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        // Force reflow before adding "visible" for animation
+        requestAnimationFrame(() => dialog.classList.add("visible"));
+      }
+    });
+
+    // Overlay click closes with animation
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      dialog.addEventListener("click", (e) => {
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        if (!inside) {
+          dialog.classList.add("closing");
+          dialog.classList.remove("visible");
+          setTimeout(() => {
+            dialog.close();
+            dialog.classList.remove("closing");
+          }, 500); // match CSS transition duration
+        }
+      });
+
+      // Animate built-in close buttons too
+      dialog.querySelectorAll("form[method='dialog'] button").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          dialog.classList.add("closing");
+          dialog.classList.remove("visible");
+          setTimeout(() => {
+            dialog.close();
+            dialog.classList.remove("closing");
+          }, 500);
+        });
+      });
+    });
+  });
 </script>
 
 </head>
@@ -614,7 +658,7 @@
         <label for="account_button">Account</label>       
     </div>
     <div>   
-        <button id="share_button">
+        <button id="shareBtn">
             <img src="Assets/share.png" alt="Share">
         </button>   
         <label for="share_button">Share</label>    
