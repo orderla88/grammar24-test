@@ -46,7 +46,6 @@ setStatusPair(
 
 export async function handleSignOut() {
   localStorage.removeItem("jwt");
-
   await clearKeyAndVersion();
 
   if (window.google?.accounts?.id?.disableAutoSelect) {
@@ -65,3 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     signOutBtn.addEventListener("click", handleSignOut);
   }
 });
+
+
+
+

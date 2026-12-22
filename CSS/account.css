@@ -120,8 +120,15 @@ input {
     cursor: pointer;
 }
 
-.unlockBallot, .unlockCheckmark, .signInBallot, .signInCheckmark {
-    color: #720000;
+.unlockBallot,  .signInBallot {color: #720000;}
+.unlockBallot:hover,  .signInBallot:hover {color: #720000;} 
+.unlockCheckmark, .signInCheckmark {
+    color: #013;
+    font-weight: bold;
+} 
+.unlockCheckmark:hover, .signInCheckmark:hover {
+    color: #013;
+    font-weight: bold;
 } 
 
 img {height: 9rem;}
