@@ -1,8 +1,34 @@
-import { clearKeyAndVersion, loadKeyAndVersion} from "./utility.js";
+import {
+    checkToken,
+    getAccountData,
+    syncPremiumKey,
+    loadKeyAndVersion,
+    clearKeyAndVersion
+} from "./utility.js";
 
+
+// Fetches latest user data and reflects it in UI.
+async function initializeAccount() {
+    const jwt = checkToken();
+
+    if (!jwt) {
+        await updateAuthUI();
+        return;
+    }
+    try {
+        const user = await getAccountData(jwt);
+        console.log("Account information:", user);
+        if (user.premium === true) {
+            await syncPremiumKey();
+        }
+    } catch (err) {
+        console.error("Account initialization failed:", err);
+    }
+    await updateAuthUI();
+}
+
+// Utility function that toggles marks.
 function setStatusPair(ballots, checkmarks, isActive) {
-  // When active (signed in or key present): checkmark is colored, ballot is grey.
-  // When inactive: ballot is colored, checkmark is grey.
   ballots.forEach((el) => {
     el.classList.toggle("grey", isActive);
   });
@@ -11,9 +37,10 @@ function setStatusPair(ballots, checkmarks, isActive) {
   });
 }
 
+// Updates marks' color and sign out button's presence.
 async function updateAuthUI() {
   
-  const token = localStorage.getItem("jwt");
+  const token = checkToken();
   const hasToken = typeof token === "string" && token.trim().length > 0;
 
   const signOutBtn = document.getElementById("signOutBtn");
@@ -43,7 +70,7 @@ setStatusPair(
   setStatusPair(unlockBallots, unlockCheckmarks, hasKey);
 }
 
-
+// Removes token and key, calls updateAuthUI().
 export async function handleSignOut() {
   localStorage.removeItem("jwt");
   await clearKeyAndVersion();
@@ -55,14 +82,16 @@ export async function handleSignOut() {
   await updateAuthUI();
 }
 
-window.updateAuthUI = updateAuthUI;
+// updates UI after sign in. 
+window.initializeAccount = initializeAccount;
 
+// Set things up upon page load.
 document.addEventListener("DOMContentLoaded", () => {
-  updateAuthUI();
-  const signOutBtn = document.getElementById("signOutBtn");
-  if (signOutBtn) {
-    signOutBtn.addEventListener("click", handleSignOut);
-  }
+    initializeAccount();
+    const signOutBtn = document.getElementById("signOutBtn");
+    if (signOutBtn) {
+        signOutBtn.addEventListener("click", handleSignOut);
+    }
 });
 
 

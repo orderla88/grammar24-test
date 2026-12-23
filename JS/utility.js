@@ -4,6 +4,40 @@ const DB_NAME = "grammar24idb";
 const DB_VERSION = 1;
 window.keyRefreshPromise = window.keyRefreshPromise || null;
 
+// Key version check
+export async function syncPremiumKey() {
+    const jwt = checkToken();
+    if (!jwt) {
+        return;
+    }
+
+    const { cryptoKey, keyVersion } = await loadKeyAndVersion();
+    if (!cryptoKey) {
+        await refreshKey(jwt);
+        return;
+    }
+
+   const response = await fetch(new URL("../Premium-enc/glossary.enc", import.meta.url));
+    if (!response.ok) {throw new Error("Cannot check key version");}
+    const blob = await response.arrayBuffer();
+
+    // Read keyVersion (first byte)
+    const currentVersion = new Uint8Array(blob)[0];
+     // Compare with stored key version
+    if (keyVersion !== currentVersion) {
+        await refreshKey(jwt);
+    }
+}
+
+// User info check from backend
+export async function getAccountData(jwt) {
+    const response = await fetch(`${API_BASE}/me`, {
+        headers: {Authorization: `Bearer ${jwt}`}
+    });
+    if (!response.ok) {throw new Error(`Account request failed: ${response.status}`);}
+    const data = await response.json();
+    return data.user;
+}
 
 // Set up IndexedDB
 export async function initDB() {
@@ -84,7 +118,7 @@ export async function clearKeyAndVersion() {
   });
 }
 
-// Get and check local JWT
+//  Decode and check local JWT 
 function decodeJwtPayload(jwt) {
   const base64Url = jwt.split(".")[1];
   const base64 = base64Url
@@ -98,7 +132,9 @@ export function checkToken() {
   if (!jwt) return null;
   try {
     const payload = decodeJwtPayload(jwt);
-    if (Date.now() / 1000 > payload.exp) return null;
+   if (
+    typeof payload.exp !== "number" || Date.now() / 1000 >= payload.exp
+  ) return null;
     return jwt;
   }
   catch {
@@ -106,6 +142,7 @@ export function checkToken() {
   }
 }
 
+// Get latest key from backend
 export async function refreshKey(jwt) {
 
   // somebody already refreshing?
@@ -152,5 +189,6 @@ export async function refreshKey(jwt) {
 
   return window.keyRefreshPromise;
 }
+
 
 

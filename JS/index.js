@@ -1,46 +1,25 @@
 // JS/index.js
 
 // PRE-UNLOCK
-import { getKeyVersion, refreshKey, checkToken } from "./utility.js";
+import { syncPremiumKey } from "./utility.js";
 
-async function backgroundInit() {
-  const jwt = checkToken();
-  if (!jwt) {
-    console.log("User locked.");
-    return;
-  }
+document.addEventListener("DOMContentLoaded", () => {
+    syncPremiumKey().catch(err => {
+        console.error("Premium synchronization failed:", err);
+    });
+});
 
-  // Fetch one premium .enc file from CDN
-  const res = await fetch("./Premium-enc/glossary.enc");
-  if (!res.ok) {
-    console.warn("Could not check key version");
-    return;
-  }
-  const blob = await res.arrayBuffer();
-  // Read keyVersion (first byte)
-  const keyVersion = new Uint8Array(blob)[0];
-
-  // Compare with stored key version
-  const storedVersion = await getKeyVersion();
-  if (storedVersion !== keyVersion) {
-    console.log("Rotation mismatch, requesting new key...");
-
-  // Get new key
-   await refreshKey(jwt);
-  } else {
-    console.log("Key version matches, no backend hit.");
-  }
-}
-
-document.addEventListener("DOMContentLoaded", backgroundInit);
-
-
+// Service Worker check will be enabled as soon as sw.js file would be ready. 
 // SERVICE WORKER 
 // if ('serviceWorker' in navigator) {
 //   navigator.serviceWorker.register('./sw.js', { scope: './' })
 //     .then((reg) => console.log('Service worker registered:', reg))
 //     .catch((err) => console.error('Service worker not registered:', err));
 // }
+
+
+
+// Please, do not mind below scripts. Buttons are not present in DOM yet.
 
 // INSTALL BUTTON 
 document.addEventListener("DOMContentLoaded", () => {
@@ -138,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // SHARE BUTTON
-
 document.addEventListener("DOMContentLoaded", () => {
 const shareBtn = document.getElementById('shareBtn');
     if (shareBtn) {

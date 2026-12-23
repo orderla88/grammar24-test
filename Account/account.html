@@ -30,7 +30,7 @@
     });
         const data = await res.json();
         if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
-        window.updateAuthUI?.();
+        await window.initializeAccount?.();
         console.log("Login result:", data);
     } catch (err) {
         console.error("Login failed:", err);
@@ -117,7 +117,7 @@
 <section>
     <a href="#top"> <h2>Purchase </h2></a>
     <p>
-        Before proceeding with your purchase, sign in with your Google account.
+        Before proceeding with payment, sign in with your Google account.
         After purchase, your unlocked <b>Grammar<b class="red">24</b></b> account will be available on multiple devices.
     </p>
 
