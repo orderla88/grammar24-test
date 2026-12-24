@@ -59,7 +59,6 @@ setStatusPair(
   const unlockBallots = document.querySelectorAll(".unlockBallot");
   const unlockCheckmarks = document.querySelectorAll(".unlockCheckmark");
   let hasKey = false;
-
   try {
     const { cryptoKey } = await loadKeyAndVersion();
     hasKey = Boolean(cryptoKey);
