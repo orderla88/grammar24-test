@@ -17,7 +17,7 @@ export async function syncPremiumKey() {
         return;
     }
 
-   const response = await fetch(new URL("../Premium-enc/glossary.enc", import.meta.url));
+   const response = await fetch(new URL("../Premium-enc/sentence_1.enc", import.meta.url));
     if (!response.ok) {throw new Error("Cannot check key version");}
     const blob = await response.arrayBuffer();
 
