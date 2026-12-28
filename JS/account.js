@@ -37,7 +37,7 @@ function setStatusPair(ballots, checkmarks, isActive) {
   });
 }
 
-// Updates marks' color and sign out button's presence.
+// 1. Updates UI based on presence of token and key.
 async function updateAuthUI() {
   
   const token = checkToken();
@@ -55,7 +55,7 @@ setStatusPair(
     hasToken
   );
 
-// 2. Unlock status indicators based on CryptoKey presence in IndexedDB
+//  Toggle indicators based on CryptoKey presence in IndexedDB
   const unlockBallots = document.querySelectorAll(".unlockBallot");
   const unlockCheckmarks = document.querySelectorAll(".unlockCheckmark");
   let hasKey = false;
@@ -65,8 +65,19 @@ setStatusPair(
   } catch (err) {
     console.warn("Could not check IndexedDB key:", err);
   }
-
   setStatusPair(unlockBallots, unlockCheckmarks, hasKey);
+
+// Swap images based on CryptoKey presence in IndexedDB 
+  const lockImage = document.getElementById("accountLockImage");
+  if (lockImage) {
+      lockImage.src = hasKey
+          ? "../Assets/Images/unlocked.png"
+          : "../Assets/Images/locked.png";
+      lockImage.alt = hasKey
+          ? "Content unlocked"
+          : "Content locked";
+  }
+
 }
 
 // Removes token and key, calls updateAuthUI().
