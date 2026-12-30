@@ -155,7 +155,6 @@ input {
 } 
 
 
-
 /* Common Classes and IDs */
 .dark {font-weight: bold;}
 .red {color: #720000;}
@@ -175,8 +174,9 @@ input {
 .flexRow {
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-around;
 }
+
 #quote {
     font-weight: bold;
     font-style: italic;
