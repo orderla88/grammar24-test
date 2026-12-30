@@ -1,12 +1,11 @@
-// Version your cache to force updates when you change files
-const APP_CACHE = 'app-cache-v2';
-const ASSET_CACHE = 'asset-cache';
+// Grammar24 service worker
+const APP_CACHE = 'app-cache-v1';
 
-// Precache explicit files (from your list)
-const NETWORK_FIRST_URLS = [
+const APP_URLS = [
+  // Root
   './index.html',
   './manifest.webmanifest',
-  // HTML folder:
+  // HTML
   './HTML/adjective.html',
   './HTML/adverb.html',
   './HTML/article.html',
@@ -26,169 +25,109 @@ const NETWORK_FIRST_URLS = [
   './HTML/verb_1.html',
   './HTML/verb_2.html',
   './HTML/word.html',
-  // Dummy .html 
+  // Placeholder HTML
   './HTML/glossary.html',
   './HTML/reported_speech.html',
   './HTML/sentence_1.html',
   './HTML/sentence_2.html',
   './HTML/syntax_1.html',
   './HTML/syntax_2.html',
-  // Acount folder
+  // Account
   './Account/account.html',
-  './Account/acknowledgements.html',
-  './Account/privacy_policy.html',
-  './Account/refund_policy.html',
-  './Account/user_agreement.html',
-  // CSS folder:
+  './Account/about.html',
+  './Account/privacy.html',
+  './Account/refund.html',
+  './Account/agreement.html',
+  // CSS
   './CSS/styles.css',
   './CSS/index.css',
   './CSS/glossary.css',
   './CSS/account.css',
-  // JS folder:
+  // JS
   './JS/account.js',
   './JS/index.js',
   './JS/unlock.js',
   './JS/utility.js',
-  // Premium-enc folder:
+  // Encrypted premium content
+  './Premium-enc/glossary.enc',
   './Premium-enc/reported_speech.enc',
   './Premium-enc/sentence_1.enc',
   './Premium-enc/sentence_2.enc',
   './Premium-enc/syntax_1.enc',
   './Premium-enc/syntax_2.enc',
-  './Premium-enc/glossary.enc',
-];
-
-
-  const CACHE_FIRST_URLS = [
-// Images
+  // Images
   './Assets/Images/account.png',
-  './Assets/Images/Uyrenu/2shi_yereje.png',
   './Assets/Images/contact.png',
   './Assets/Images/locked.png',
   './Assets/Images/share.png',
   './Assets/Images/unlocked.png',
-// Below urls are not ready yet
-// Audio
-  './Audio/Images/Uyrenu/daussiz_jup.png',
-  './Audio/Images/Uyrenu/qos_dibis.png',
-  './Audio/Images/Uyrenu/jattigu_1.png',
-  './Audio/Images/Uyrenu/jattigu_2.png',
-  './Audio/Images/Uyrenu/salistirma_1.png',
-  './Audio/Images/Uyrenu/salistirma_2.png',
-  './Audio/Images/Uyrenu/layout.png',
-  './Audio/Images/Uyrenu/layout_1.png',
-  './Audio/Images/Uyrenu/layout_2.png',
-  './Audio/Images/Uyrenu/layout_3.png',
-
-  './Audio/Images/Kultegin/160.jpg',
-  './Audio/Images/Kultegin/127.jpg',
-  './Audio/Images/Kultegin/132.jpg',
-  './Audio/Images/Kultegin/134.jpg',
-  './Audio/Images/Kultegin/165.jpg',
-  './Audio/Images/Kultegin/137.jpg',
-  './Audio/Images/Kultegin/148.jpg',
-  './Audio/Images/Kultegin/153.jpg',
-  './Audio/Images/Kultegin/146.jpg',
-  './Audio/Images/Kultegin/1109.jpg',
-
+  // Icons
+  './Assets/Icons/android-chrome-192x192.png',
+  './Assets/Icons/android-chrome-512x512.png',
+  './Assets/Icons/apple-touch-icon.png',
+  './Assets/Icons/favicon-32x32.png',
+  './Assets/Icons/favicon-16x16.png',
+  './Assets/Icons/favicon.ico'
 ];
 
-// install event
+const SCOPE = new URL(self.registration.scope);
+const APP_PATHS = new Set(APP_URLS.map(path => new URL(path, SCOPE).pathname));
+
 self.addEventListener('install', event => {
-  self.skipWaiting();
   event.waitUntil((async () => {
-    console.log('SW install');
-    // Refresh app shell every version
-    const appCache = await caches.open(APP_CACHE);
-    const appResults = await Promise.allSettled(
-      NETWORK_FIRST_URLS.map(url => appCache.add(url))
-    );
-    appResults.forEach((result, i) => {
+    const cache = await caches.open(APP_CACHE);
+    const results = await Promise.allSettled(APP_URLS.map(path =>
+      cache.add(new URL(path, SCOPE).href)
+    ));
+    results.forEach((result, i) => {
       if (result.status === 'rejected') {
-        console.error('APP failed:', NETWORK_FIRST_URLS[i], result.reason);
+        console.error('Precache failed:', APP_URLS[i], result.reason);
       }
     });
-    // Cache assets only first time
-    const assetCache = await caches.open(ASSET_CACHE);
-    const existingAssets = await assetCache.keys();
-    if (existingAssets.length === 0) {
-      console.log('First install: caching assets');
-      const assetResults = await Promise.allSettled(
-        CACHE_FIRST_URLS.map(url =>assetCache.add(url))
-      );
-      assetResults.forEach((result, i) => {
-        if (result.status === 'rejected') {
-          console.error('ASSET failed:', CACHE_FIRST_URLS[i], result.reason);
-        }
-      });
-    } else {console.log('Asset cache entries:', existingAssets.length);}
+    await self.skipWaiting();
   })());
 });
 
-// Delete old cache
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(key => (
-      key.startsWith('app-cache-') && 
-      key !== APP_CACHE) || 
-      key.startsWith('static-cache-')
-      )
-      .map(key => {console.log('Deleting old app cache:', key);
-        return caches.delete(key);
-      })
-    )
-  ).then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key =>
+      key !== APP_CACHE && key.startsWith('app-cache-')
+    ).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// fetch events
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  const path = new URL(event.request.url).pathname;
+  const request = event.request;
+  if (request.method !== 'GET') return;
 
-// if network-first 
-  if (
-    NETWORK_FIRST_URLS.some(p => path.endsWith(p.substring(1)))
-  ) {
-    event.respondWith(
-      fetch(event.request)
-        .then(networkResponse => {
-          if (networkResponse &&networkResponse.status === 200) 
-            {const clone = networkResponse.clone();
-            event.waitUntil(caches.open(APP_CACHE)
-              .then(cache =>cache.put(event.request, clone))
-            );
-          } return networkResponse;
-        })
-        .catch(() =>caches.match(event.request))
-    ); return;
-  }
-  // or cache-first
-  else if (
-    CACHE_FIRST_URLS.some(p => path.endsWith(p.substring(1)))
-  ) {
-    event.respondWith(
-      caches.open(ASSET_CACHE)
-        .then(async cache => {const cached = await cache.match(event.request);
-          if (cached) return cached;
-          try {
-            const networkResponse = await fetch(event.request);
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(event.request,networkResponse.clone());
-            }
-            return networkResponse;
-          } catch {return cached;}
-        })
-    );return;
-  }
+  const url = new URL(request.url);
+  // External services, including the authentication backend, are untouched.
+  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
 
-  else {
-    // Default fallback: network-first
-    console.warn('Unhandled request:', path);
-    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
-  }
+  // Audio is intentionally not managed by the service worker.
+  if (url.pathname.startsWith(new URL('./Assets/Audio/', SCOPE).pathname)) return;
+
+  const isNavigation = request.mode === 'navigate';
+  const isAppResource = APP_PATHS.has(url.pathname);
+  if (!isNavigation && !isAppResource) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(APP_CACHE);
+    try {
+      const response = await fetch(request);
+      if (isAppResource && response.ok && response.status === 200) {
+        event.waitUntil(cache.put(request, response.clone()));
+      }
+      return response;
+    } catch (error) {
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
+      return new Response('This page is not available offline.', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    }
+  })());
 });
-
-
-
-
-

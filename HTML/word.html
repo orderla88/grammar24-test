@@ -6,11 +6,13 @@
     <meta   name="viewport" 
             content="width=device-width initial-scale=1"> 
     <link rel="stylesheet" href="../CSS/styles.css"> 
-    <link rel="manifest" href="../assets/manifest.json">
-    
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
+     <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="../Assets/Icons/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../Assets/Icons/android-chrome-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../Assets/Icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../Assets/Icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../Assets/Icons/favicon-16x16.png">
+    <link rel="shortcut icon" href="../Assets/Icons/favicon.ico">
 <title>§2 Word</title>
 </head>
 
@@ -76,6 +78,7 @@
         Everything within <b>[ ]</b> has the audio. <br>
         Just press on it.
     </aside>
+
     <!-- <table>
         <caption>English Alphabet</caption>
         <tr>
@@ -187,6 +190,7 @@
             <td onclick="play('../Assets/Audio/A/Z.wav')">[zi:]</td>        
         </tr>
     </table> -->
+    
     <h3 class="centered">English Alphabet</h3>
     <div id="two_column">
     <table>
@@ -697,7 +701,7 @@
         <li>[<span class="dark" onclick="play('../Assets/Audio/C/CS/h.wav')">h</span>] &ndash; comes with the air you breathe out;</li>
         <li>[<span class="dark" onclick="play('../Assets/Audio/C/CS/r.wav')">r</span>] &ndash; pronounced softly, kind of like puppy growling;</li>
         <li>[<span class="dark" onclick="play('../Assets/Audio/C/CS/θ.wav')">θ</span>] &ndash; pronounced as [s] with tongue between the teeth;</li>
-        <li>[<sapn class="dark" onclick="play('../Assets/Audio/C/CS/ð.wav')">ð</sapn>] &ndash; pronounced as [z] with tongue between the teeth;</li>
+        <li>[<span class="dark" onclick="play('../Assets/Audio/C/CS/ð.wav')">ð</span>] &ndash; pronounced as [z] with tongue between the teeth;</li>
         <li>[<span class="dark" onclick="play('../Assets/Audio/C/CS/w.wav')">w</span>] &ndash; any vowel sound pronounced with swirled lips, as in 
             <i>we, walk, would, one, why, etc.;</i></li>
         </ul>
@@ -885,13 +889,18 @@
 </body>
 
 <script>
-    let cache = {};
+    const audioCache = {};
     function play(src) {
-        if (!cache[src]) {
-            cache[src] = new Audio(src);
+        if (!audioCache[src]) {
+            audioCache[src] = new Audio(src);
         }
-        cache[src].currentTime = 0;
-        cache[src].play();
+        const audio = audioCache[src];
+        audio.pause();
+        audio.currentTime = 0;
+        audio.play().catch(error => {
+            console.warn('Audio playback failed:', error);
+            alert('Audio unavailable. Please check your internet connection.');
+        });
     }
 </script>
 

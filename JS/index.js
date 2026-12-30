@@ -9,17 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Service Worker check will be enabled as soon as sw.js file would be ready. 
-// SERVICE WORKER 
-// if ('serviceWorker' in navigator) {
-//   navigator.serviceWorker.register('./sw.js', { scope: './' })
-//     .then((reg) => console.log('Service worker registered:', reg))
-//     .catch((err) => console.error('Service worker not registered:', err));
-// }
 
+// Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
+    .then((reg) => console.log('Service worker registered:', reg))
+    .catch((err) => console.error('Service worker not registered:', err));
+}
 
-
-// Please, do not mind below scripts. Buttons are not present in DOM yet.
 
 // INSTALL BUTTON 
 document.addEventListener("DOMContentLoaded", () => {
