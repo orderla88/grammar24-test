@@ -93,7 +93,7 @@ sup {
     line-height: 0;
     position: relative;
     vertical-align: baseline;
-    top: -0.5rem;
+    top: -0.4rem;
     color: #720000;
 }
 aside sup {
@@ -103,30 +103,18 @@ img {
     display: block;
     max-width: 100%;
     height: auto;
-    /* margin: 1.2rem auto 0.5rem auto; */
-
+    margin: 1.2rem auto 0.5rem auto;
 }
 figcaption {
     text-align: center;
     font-size: 0.9rem;
     color: #027;
 }
-img.unlock {
-    height: 7rem;
-    /* box-shadow: 4px 4px 4px 4px rgba(0, 0, 0, 0.1); */
-}
 
-button {
-    font-size: 1rem;
-    width: max-content;
-    padding: 0;
-    /* border: none; */
-    /* background-color: #FFF; */
-}
 /* Class and ID */
 
 .wrapper {overflow-x: auto;}
-
+.flex {display: flex;}
 .example {
     font-style: italic;
     text-align: center;
@@ -138,8 +126,8 @@ button {
 .ital {font-style: italic;}
 .blue {color: #028;
         font-weight: normal;}
-.centered {text-align: center;}
-.frc {font-size: larger;}
+.center {text-align: center;}
+.frc {font-size: 1.2rem;}
 .smaller {font-size: smaller;}
 .container {
     display: flex;
@@ -149,16 +137,6 @@ button {
     align-items: start;
 }
 .bgr {font-size: larger;}
-.fade-text {
-  /* Establish a solid height or max-height where the fade should happen */
-  max-height: 150px; 
-  overflow: hidden;
-  /* The mask fades the text from fully opaque to fully transparent */
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-}
-
-
 
 #two_column {
     display: flex;  /* number of columns */
@@ -216,17 +194,17 @@ h2 {font-size: 1.5rem;
     margin: 0.5rem auto;
 }
 h3 {color: #013;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     margin-top: 1rem;
-    margin-left: 1rem;
+    /* margin-left: 1rem; */
     font-weight: bold;
-    text-align: center;
+    /* text-align: center; */
    } 
 h4 {color: #013;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     font-weight: bold;
     margin-top: 1rem;
-    margin-left: 1rem;
+    /* margin-left: 1rem; */
    } 
 
     
@@ -396,6 +374,10 @@ border-width: thin;}
 /* .second_bold */
 .second_bold tr td:nth-child(2) {font-weight: bold;}
 
+/* .second_em */
+.second_em tr td:nth-child(2) {color: #028;
+font-style: italic;}
+
 
 
 /* NAVIGATION */
@@ -465,10 +447,6 @@ nav a:hover {
 }
 nav a:active {
     text-decoration: underline;
-}
-a.premium {
-    display: block;
-    margin: 3rem auto;
 }
 
 /* FoS */

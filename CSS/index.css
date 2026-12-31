@@ -248,6 +248,7 @@ section#index a:active {
 
 .blue {color: #013;}
 .red {color: #720000;}
+.flex {display: flex;}
 
 /* Glossary */
 #d_index {

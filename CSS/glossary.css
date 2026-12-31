@@ -240,7 +240,12 @@ span[onclick]:hover {
     text-decoration:underline;
     text-decoration-style: dotted;
     color: #013;
-    }   
+    }  
+em[onclick]:hover {
+    text-decoration:underline;
+    text-decoration-style: dotted;
+    color: #013;
+    }  
 nav a {
     font-size: 1.5rem;
     font-weight: bold;
@@ -322,14 +327,17 @@ tr:nth-child(odd) {background: #FFF}
 }
  /* .first_col */
 .first_col tr td:nth-child(1) {font-style: italic;}
-
+/* .third_col */
+.third_col tr td:nth-child(3) {font-style: italic;}
 /* .second_col */
 .second_col tr td:nth-child(2) {font-style: italic;}
 .second_col tr td {text-align: left;}
 
-/* .third_col */
-.third_col tr td:nth-child(3) {font-style: italic;}
-/* .third_norm */
+/* .first_blue */
+.first_blue tr td:nth-child(1) {color: #028;}
+/* .second_blue */
+.second_blue tr td:nth-child(2) {color: #028;}
+/* .third_blue */
 .third_blue tr td:nth-child(3) {color: #028;}
 
 /* even_rows */
@@ -338,7 +346,6 @@ tr:nth-child(odd) {background: #FFF}
 /* .not_first */
 .not_first tr td:not(:first-child, .header) {font-style: italic;}
 .not_first tr.header td {font-style: normal;}
-
 /* .not_third */
 .not_third tr td:not(:nth-child(3)){font-style: italic;}
 
@@ -361,7 +368,7 @@ tr:nth-child(odd) {background: #FFF}
 .ital {font-style: italic;}
 .centered {text-align: center;}
 .undlnd {text-decoration: underline}
-.frc {font-size: larger;}
+.frc {font-size: 1.2rem;}
 .light {font-weight: normal;}
 
 
