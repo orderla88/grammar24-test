@@ -71,11 +71,10 @@ aside {
 
     img {
     display: block;
-    max-width: 9rem;
+    width: 9rem;
     height: auto;
-    margin-bottom: 2rem;
-    /* margin: 1.2rem auto 0.5rem auto; */
-
+    margin: 0.5rem auto;
+    margin-bottom: 2.5rem;
 }
 figcaption {
     text-align: center;
@@ -176,7 +175,8 @@ input {
 .flexRow {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-evenly;
+    margin: 1rem;
 }
 .flexRow ul {
     margin: 0.5rem auto;
