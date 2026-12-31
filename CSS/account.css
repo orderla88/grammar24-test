@@ -156,6 +156,11 @@ input {
 
 
 /* Common Classes and IDs */
+#quote {
+    font-weight: bold;
+    font-style: italic;
+}
+
 .dark {font-weight: bold;}
 .red {color: #720000;}
 .grey {color: #d2d1d1;}
@@ -174,13 +179,10 @@ input {
 .flexRow {
     display: flex;
     align-items: center;
-    justify-content: space-around;
 }
+.flexRow ul {margin: 0.5rem auto;}
 
-#quote {
-    font-weight: bold;
-    font-style: italic;
-}
+
 
 /* LISTS */
         

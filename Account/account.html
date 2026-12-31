@@ -17,26 +17,24 @@
     <script type="module" src="../JS/account.js"></script>
     <script src="https://accounts.google.com/gsi/client?hl=en" async></script> 
     <script>
-
-    const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
-    async function handleCredentialResponse(response) {
-    const jwt = response.credential;
-    try {
-        const res = await fetch(`${API_BASE}/auth/google`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ credential: jwt })
-    });
-        const data = await res.json();
-        if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
-        await window.initializeAccount?.();
-        console.log("Login result:", data);
-    } catch (err) {
-        console.error("Login failed:", err);
-    }
-    }
-
+        const API_BASE = "https://grammar24-backend-service-522809989543.us-central1.run.app";
+        async function handleCredentialResponse(response) {
+        const jwt = response.credential;
+        try {
+            const res = await fetch(`${API_BASE}/auth/google`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ credential: jwt })
+        });
+            const data = await res.json();
+            if (data.success && data.token) {localStorage.setItem("jwt", data.token);}
+            await window.initializeAccount?.();
+            console.log("Login result:", data);
+        } catch (err) {
+            console.error("Login failed:", err);
+        }
+        }
     </script>
 
 </head>
@@ -58,8 +56,7 @@
         <tr>
             <td>&#9632;</td>
             <td><a href="#s3">Important</a></td>
-        </tr>
-             
+        </tr>      
     </table>
 </header>
 
